@@ -1,0 +1,34 @@
+title: Image Load Win Dll Dui70 Sideload
+id: 574d090d-f351-487a-9694-2f8a9b5b5080
+status: experimental
+description: Detects LockScreenContentServer.exe executing from outside its legitimate Windows System32 directory. Observed in TerminalFix campaigns to performDLL sideloading via a planted dui70.dll in C:\ProgramData
+references:
+    - https://www.microsoft.com/en-us/security/blog/2026/08/28/terminalfix-campaign-deploys-reverse-tunnel-through-multistage-intrusion/
+author: Vaibhav Chaturvedi Devaguptapu
+date: 2026-12-07
+tags:
+    - attack.t1574.001
+    - attack.defense-evasion
+logsource:
+    category: image_load
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\LockScreenContentServer.exe'
+        ImageLoaded|endswith: '\dui70.dll'
+    filter_main_legit_paths:
+        ImageLoaded|contains:
+            - '\Windows\System32\'
+            - '\Windows\SysWOW64\'
+            - '\winsxs\'
+            - '\Program Files'
+            - '\Windows Defender\'
+            - '\Microsoft Security Client\'
+            - '\ProgramData\Microsoft\'
+            - '\Microsoft\Windows'
+            - '\amd64_windows-defender-service'
+            - '\Microsoft Defender for Endpoint\'
+    condition: selection and not filter_main_legit_paths
+falsepositives:
+    - Unlikely in standard Windows environments
+level: High
