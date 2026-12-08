@@ -1,0 +1,23 @@
+title: Registry Delete Win Powershell Runmru
+id: 1dbd702e-63fd-4a0c-b3e9-2d008f77c35a
+status: experimental
+description: Detects Powershell deleting RUNRMU registry value, Commonly seen in the clickfix malware that uses windows run dialogue box for command execution
+references:
+    - https://www.cyberproof.com/blog/inside-the-slaiclind-clickfix-attack-chain/
+author: Vaibhav Chaturvedi Devaguptapu
+date: 2026-12-08
+tags:
+    - attack.defense-evasion
+logsource:
+    category: registry_delete
+    product: windows
+detection:
+    selection:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+        Targetobject|contains: '\software\microsoft\windows\currentversion\explorer\runmru'
+    condition: selection
+falsepositives:
+    - Admin cleanup activities
+level: high
