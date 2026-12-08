@@ -1,0 +1,26 @@
+title: Explorer.exe outbound connection to a public IP
+id: 2a926a51-a84c-4c34-bd9c-5d0571cfc2a3
+status: experimental
+description: Detects legitimate explorer.exe initiating an outbound connection to a public IP, indicative of shellcode injection
+references:
+    - https://www.cyberproof.com/blog/inside-the-slaiclind-clickfix-attack-chain/
+author: Vaibhav Chaturvedi Devaguptapu
+date: 2026-12-08
+tags:
+    - attack.defense-evasion
+logsource:
+    category: network_connection
+    product: windows
+detection:
+    selection:
+        Image|endswith: 'explorer.exe'
+        Initiated : 'true'
+    filter_main_private_ips:
+        DestinationIp|cidr:
+            - '127.0.0.0/8'
+            - '10.0.0.0/8'
+            - '192.168.0.0/16'
+            - '169.254.0.0/16'
+            - '172.16.0.0/12'
+    condition: selection and not filter_main_private_ips
+level: high
