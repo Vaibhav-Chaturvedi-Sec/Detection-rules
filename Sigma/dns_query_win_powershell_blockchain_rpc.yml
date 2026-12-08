@@ -1,0 +1,28 @@
+title: Powershell DNS Query to Public Blockchain RPC node
+id: 66775889-40a8-4555-8b79-4b58e32633cc
+status: experimental
+description: Detects Powershell querying Public Blockchain RPC domains, indicative of etherhiding C2 resolution
+references:
+    - https://www.cyberproof.com/blog/inside-the-slaiclind-clickfix-attack-chain/
+author: Vaibhav Chaturvedi Devaguptapu
+date: 2026-12-08
+tags:
+    - attack.command-and-control
+logsource:
+    category: dns_query
+    product: windows
+detection:
+    selection:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+        QueryName|contains:
+            - 'polygon-rpc.com'
+            - 'rpc.ankr.com'
+            - 'llamarpc.com'
+            - 'drpc.org'
+            - 'publicnode.com'
+    condition: selection
+falsepositives:
+    - Developers workstations running web3 or blockchain tooling
+level: high
