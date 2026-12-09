@@ -1,0 +1,57 @@
+title: Suspicious child process spawned by IIS worker process
+id: 52380347-1451-46de-8f1e-5459f73a68ac
+status: experimental
+description: Detects suspicious child process spawned by IIS worker process w3wp.exe, indicating potential webshell or remote code execution activity
+references:
+author: Vaibhav Chaturvedi Devaguptapu
+date: 2026-12-09
+tags:
+    - attack.t1505.003
+    - attack.execution
+    - attack.persistence
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        ParentImage|endswith:
+            - '\w3wp.exe'
+        Image|endswith:
+            #Command interpreters and Script hosts
+            - '\cmd.exe'
+            - '\powershell.exe'
+            - '\cscript.exe'
+            - '\wscript.exe'
+            - '\pwsh.exe'
+            #Download and proxy executions (Lolbins)
+            - '\certutil.exe'
+            - '\rundll32.exe'
+            - '\regsvr32.exe'
+            - '\curl.exe'
+            - '\bitsadmin.exe'
+            #Persistence and Defense evasion
+            - '\schtasks.exe'
+            - '\sc.exe'
+            - '\wevutil.exe'
+            - '\wbadmin.exe'
+            - '\reg.exe'
+            #Discovery and config hunting
+            - '\whoami.exe'
+            - '\net.exe'
+            - '\net1.exe'
+            - '\nltest.exe'
+            - '\systeminfo.exe'
+            - '\ipconfig.exe'
+            - '\tasklist.exe'
+            - '\quser.exe'
+            - '\qwinsta.exe'
+            - '\netstat.exe'
+            - '\arp.exe'
+            - '\route.exe'
+            - '\nslookup.exe'
+            - '\findstr.exe'
+            - '\wmic.exe'
+    condition: selection
+falsepositives:
+    - Administrative batch script executions/troubleshooting activities
+level: high
