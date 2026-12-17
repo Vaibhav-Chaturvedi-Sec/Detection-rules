@@ -4,8 +4,7 @@ status: experimental
 description: Detects w3wp.exe as the executing process, parent, or grandparent with command lines referencing ASP.NET machineKey or AutoGenKey settings.
 references:
     - https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/
-author: 
-    - Vaibhav Chaturvedi Devaguptapu
+author: Vaibhav Chaturvedi Devaguptapu
 tags:
     - attack.credential-access
     - attack.execution
