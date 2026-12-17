@@ -4,7 +4,7 @@ status: experimental
 description: Detects Security Event ID 4663 where w3wp.exe reads the .NET Framework 4.x WebAdmin default.aspx object in WinSxS using AccessList code %%4416 (ReadData). Requires Windows file-system auditing and SACLs on the WinSxS target folder.
 references:
     - https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet
-author: Your Name
+author: Vaibhav Chaturvedi Devaguptapu
 tags:
     - attack.initial-access
     - attack.execution

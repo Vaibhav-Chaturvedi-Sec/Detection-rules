@@ -1,0 +1,27 @@
+title: Proc Creation Win Iis W3wp Machinekey
+id: a358f32a-6409-423d-ba9c-864140ad3f67
+status: experimental
+description: Detects w3wp.exe as the executing process, parent, or grandparent with command lines referencing ASP.NET machineKey or AutoGenKey settings.
+references:
+    - https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/
+author: 
+    - Vaibhav Chaturvedi Devaguptapu
+tags:
+    - attack.credential-access
+    - attack.execution
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_self:
+        Image|endswith: '\w3wp.exe'
+    selection_parent:
+        ParentImage|endswith: '\w3wp.exe'
+    selection_cmdline:
+        CommandLine|contains:
+            - 'machineKey'
+            - 'AutoGenKey'
+    condition: (selection_self or selection_parent) and selection_cmdline
+falsepositives:
+    - Authorized IIS configuration or deployment scripts referencing machine keys
+level: high
