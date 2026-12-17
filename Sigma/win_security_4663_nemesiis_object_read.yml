@@ -1,0 +1,29 @@
+title: Win Security 4663 Nemesiis Object Read
+id: 309b4195-f5e8-4c7a-a73c-6a653a02222f
+status: experimental
+description: Detects Security Event ID 4663 where w3wp.exe reads the .NET Framework 4.x WebAdmin default.aspx object in WinSxS using AccessList code %%4416 (ReadData). Requires Windows file-system auditing and SACLs on the WinSxS target folder.
+references:
+    - https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet
+author: Your Name
+tags:
+    - attack.initial-access
+    - attack.execution
+    - cve.2026-142748
+logsource:
+    product: windows
+    service: security
+detection:
+    selection_object:
+        EventID: 4663
+        ObjectType: 'File'
+        ObjectName|contains|all:
+            - '\Windows\WinSxS\'
+            - 'aspnet_webadmin'
+        ObjectName|endswith: '\default.aspx'
+        ProcessName|endswith: '\inetsrv\w3wp.exe'
+    selection_read_access:
+        AccessList|contains: '%%4416'
+    condition: selection_object and selection_read_access
+falsepositives:
+    - Legitimate first-time ASP.NET WebAdmin compilation or authorized file inspection
+level: medium
